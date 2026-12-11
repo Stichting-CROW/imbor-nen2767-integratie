@@ -265,19 +265,30 @@ Per bestaande `hasPart`-relatie is er één uitkomst uit de onderstaande tabel v
 #### Naam en definitie vastleggen
 Zodra de representatie vaststaat, leg je voor het concept de naam en definitie vast. Hoeveel werk dat is, hangt af van de gekozen uitkomst: bij **samenvallen** harmoniseer je label en definitie van beide bronnen tot één; bij een concept dat een **klasse blijft, een subklasse wordt of van niveau verschuift** controleer je of naam en definitie aan de regels voldoen; bij een **verschijningsvorm** gaat het om de naam en definitie van de waarde, niet van een klasse; bij **vervallen** is er niets vast te leggen.
 
-##### Eenduidige namen (NEN 2660-2 §8.4)
-- **Eén uniek voorkeurslabel per concept:** De NEN-term wordt een synoniem als die hetzelfde concept aanduidt (bij `exactMatch`); bij een smaller/breder/overlappend concept is de NEN-term geen synoniem.
-- **Schrijfwijze:** klasse-/objecttypenamen in CamelCase met hoofdletter; attribuut- en relatienamen in camelCase. **Enkelvoud**, behalve bij groepsaanduidingen.
-- **Naamgeving als signaal, niet als bewijs.** De `-ing`/`-constructie`-vuistregel helpt classificeren maar mag die nooit overrulen; een naam die "constructie" zegt terwijl het functioneel is gemodelleerd (of omgekeerd) is een signaal om te heroverwegen.
-- **Geen twee concepten met hetzelfde voorkeurslabel.** Als twee begrippen dezelfde naam hebben, maak dan het onderscheid in het label (context tussen haakjes).
+##### Uitgangspunten voor termen
+De werkgroep Methodiek heeft deze uitgangspunten vastgesteld (zie ook NL-SBB, NEN 2660-2 §8.4 en de Handreiking NEN 2767).
 
-##### Eenduidige definities (NEN 2660-2 §8.5)
-- **Eén interne definitie per concept per taal**: Bij samenvallen wordt één geharmoniseerde definitie vastgesteld; de andere herformulering wordt bewaard als bron.
-- **Definieer naar genus-en-differentia:** benoem de ouderklasse plus wat dit concept ervan onderscheidt.
-- **Definitie en classificatie zijn consistent.** De definitie mag niet functioneel geformuleerd zijn als het concept technisch is gemodelleerd (of omgekeerd); ze weerspiegelt de dimensiekeuzes uit stap 1.
-- **Geen conditiemeting-/gebrekentaal in de objectdefinitie.** Houd de inspectiecontext buiten de objectdefinitie.
-- **Geen geometrie in de objectdefinitie.** Een definitie zegt wat het object ís, niet hoe het geografisch is afgebakend; geometrie is slechts een representatie van het object.
-- **Locatie of positie is context, geen definitiekenmerk.** Een definitie zegt wat het object ís, niet waar het staat. Vermeld positie alleen als die echt onderscheidend is (bijv. "bovenliggend" bij een constructielaag).
+- **Eén voorkeursterm per concept.** Elk concept heeft precies één voorkeurslabel. Andere benamingen, zoektermen en NEN-/IMBOR-varianten worden synoniem (de NEN-term wordt synoniem als die hetzelfde concept aanduidt; bij een smaller, breder of overlappend concept niet).
+- **Nederlands als voorkeurslabel, met taaltag** (`@nl`).
+- **Zelfstandig naamwoord, enkelvoud, hoofdletter.** Concepten zijn een zelfstandig naamwoord in het enkelvoud en beginnen met een hoofdletter (behalve groepsaanduidingen). We werken in dit project bewust in ontologie-conventie (klassen, hoofdletter CamelCase); de thesaurus-schrijfwijze met kleine letter (NL-SBB) is een afgeleide die de modelleur later verzorgt.
+- **Kort en kernachtig, met brede naamsbekendheid.** Minimaal aantal woorden, tenzij meer woorden het begrip significant verduidelijken; sluit waar mogelijk aan bij de in de sector gangbare term.
+- **Geen locatie in de term.** Een locatie-aanduiding hoort niet in de naam ("Opsluitconstructie", niet "Opsluitconstructie-Kruin"). Locatie mag wel als context in de definitie of toelichting.
+- **Afkortingen vermijden,** tenzij breed geaccepteerd; hanteer dan de schrijfwijze `<voluit> (<afkorting>)` en neem de afkorting op als `nen2660:abbreviation`. Een afkorting is geen synoniem.
+- **Samenstellingsregels van de Handreiking blijven gelden** voor NEN 2767-termvorming (`-constructie`/`-voorziening` bij fysiek samenhangende civiele elementen; `-systeem` bij niet per definitie verbonden delen; `-installatie`/`-werk` bij E/W-elementen die als geheel een functie vervullen).
+
+>**Naamgeving als signaal, niet als bewijs.** De `-ing`/`-constructie`-vuistregel helpt classificeren maar mag die nooit overrulen; een naam die "constructie" zegt terwijl het functioneel is gemodelleerd (of omgekeerd) is een signaal om te heroverwegen.
+{: .notice--info}
+
+##### Uitgangspunten voor definities
+De werkgroep Methodiek heeft deze uitgangspunten vastgesteld (zie ook NEN 3610, NEN 2660-2 §8.5 en NL-SBB).
+
+- **Eén concept per definitie, genus-en-differentia.** Elke definitie beschrijft één concept als "een [supertype] dat [onderscheidende eigenschap]". De definitie herhaalt de conceptnaam niet en bevat geen kringverwijzing. Bij samenvallen wordt één geharmoniseerde definitie vastgesteld.
+- **Specifiek formuleren.** Geen indicatieve termen als "vaak", "veelal", "in principe", "zoals".
+- **Geen voorbeelden in de definitie.** Voorbeelden van instanties, materialen of samenstelling horen in een toelichting met de aanduiding "Voorbeeld" (`skos:example`). Bestaande NEN 2767-definities met voorbeelden worden bij harmonisatie opgeschoond.
+- **Geen geometrie-, opname- of registratie-eisen in de definitie.** Een definitie zegt wat het object ís, niet hoe het geografisch wordt afgebakend, geregistreerd of geïnspecteerd. Houd dus ook de conditiemeting- en gebrekencontext buiten de objectdefinitie.
+- **Reëel vs. functioneel scheiden in de formulering.** Bij een reëel/technisch objecttype beschrijft de definitie het totstandkomingsproces en de samenstelling; het (gebruiks)doel mag worden genoemd, maar de definitie wordt niet puur functioneel. Bij een functioneel objecttype staat het doel centraal. We leggen per concept vast vanuit welke dimensie de definitie is opgesteld (sluit aan bij vaststelling 2).
+- **Niveaudefinities blijven leidend, maar opgeschoond.** De NEN 2767-1-definities van beheerobject/element/bouwdeel blijven het kader, maar worden volgens bovenstaande regels opgeschoond (voorbeelden eruit, genus-en-differentia helder).
+- **Bronverwijzing in een apart veld.** Bij elke definitie hoort een verwijzing naar het brondocument, vastgelegd in een apart veld (niet in de definitietekst zelf). Uitgangspunt is bestaande definities te hergebruiken; alleen bij uitzondering wordt een eigen definitie opgesteld.
 
 #### Implicaties voor conditiemeting
 
@@ -390,7 +401,7 @@ Het voorbeeld betreft 'Landhoofd (Kunstwerken)' en `imbor:Landhoofd`. NEN-bouwde
 | **3. concept** | **Samenvallen** (beslistabel concepten: *Samenvoegen*). `skos:exactMatch`; NEN 1326 integreren in `imbor:Landhoofd`. |
 | **3. relatie** | De NEN-koppeling Steunpunt `hasPart` Landhoofd blijft een `hasPart` (beide zijn aanwijsbare objecten). Alleen als "Steunpunt" als *puur functioneel* element zou worden opgevat (geen aanwijsbaar ding), komt herontwerp in beeld. Bijvoorbeeld opsplitsen in de aanwijsbare **Eindsteunpunt** en **Tussensteunpunt**, elk met hun eigen bouwdelen. Dat is hier niet nodig. IMBOR's directe `hasPart` van de kunstwerken kan blijven staan. |
 | **3. naam** | `skos:prefLabel` "Landhoofd" |
-| **3. definitie** | Harmoniseren tot één, op basis van de functie van NEN ("dragen hoofddraagconstructie, keren grondlichaam"). Bijvoorbeeld: *"Ondersteuningsconstructie van een kunstwerk die de hoofddraagconstructie draagt en het aansluitende grondlichaam keert."* De positie uit de IMBOR-definitie ("ter plaatse van de overgang van de aardebaan naar een kunstwerk") laten we bewust weg: dat is een locatie, geen definitiekenmerk (zie de definitieregels in stap 3). Eventueel kan ze als context in de toelichting. |
+| **3. definitie** | Harmoniseren tot één, op basis van de functie van NEN ("dragen hoofddraagconstructie, keren grondlichaam"). Bijvoorbeeld: *"Ondersteuningsconstructie van een kunstwerk die de hoofddraagconstructie draagt en het aansluitende grondlichaam keert."* De positie uit de IMBOR-definitie ("ter plaatse van de overgang van de aardebaan naar een kunstwerk") is hier niet nodig om het object te onderscheiden; eventueel kan ze als context in de toelichting. |
 | **payload** | Belang Hoog blijft op de `hasPart`-relatie Steunpunt→Landhoofd. Materialen (Hout, Beton, Steen) en de bijbehorende gebreken blijven aan het technische concept `Landhoofd` hangen. |
 
 **Conclusie:** een schone `exactMatch`; de koppeling Steunpunt `hasPart` Landhoofd is een zuivere `hasPart` (geen weeffout). Alleen als "Steunpunt" als puur functioneel element wordt opgevat, is herontwerp (bv. Eindsteunpunt/Tussensteunpunt) aan de orde.
@@ -426,7 +437,7 @@ Het voorbeeld betreft 'Fauna-uittreedplaats (Groen)' en `imbor:Fauna-uittreedpla
 | **3. concept** | **Voorlopig samenvallen** (beslistabel concepten: *Samenvoegen*; voorwaardelijk). Pas definitief `exactMatch` ná harmonisatie van de definitie. De twee IMBOR-verschijningsvormen blijven waarden, geen subklassen. |
 | **3. relatie** | Volgt uit de dimensiekeuze. Is Fauna-uittreedplaats **functioneel** (zie boven), dan worden de technische entiteiten die de functie vervullen `isGeimplementeerdDoor` (synoniem `isGespeeldDoor`), geen `hasPart`; wordt het toch technisch opgevat, dan is het een zuivere `hasPart`. Dit sluit aan bij NEN 2660-2 (§6.4, p. 27): "schaalniveaus bij decompositie zijn typisch functionele entiteiten; iets is geen element maar speelt de rol van element in een context". Let op: de tien NEN-"bouwdelen" moeten daarbij apart worden beoordeeld, want enkele (zoals Grondlichaam, Toplaag) zijn eerder materie of vorm dan een discreet technisch object. Hoe dan ook is de decompositie een toevoeging aan IMBOR (daar ontbreekt ze nog). |
 | **3. naam** | `skos:prefLabel` "Fauna-uittreedplaats" (IMBOR-schrijfwijze); NEN "Fauna uittreedplaats" (zonder koppelteken) als `skos:altLabel`. |
-| **3. definitie** | **Kernprobleem.** Eén geharmoniseerde, functiegerichte definitie opstellen die beide uitvoeringsvormen dekt, bijvoorbeeld: *"Voorziening (constructie, talud of trap) waarmee (te water geraakte) dieren aan land kunnen komen."* De locatie (langs of in een oever) laten we bewust weg: dat is een positie, geen definitiekenmerk (zie de definitieregels in stap 3), en dat het om water gaat volgt al uit "te water geraakte dieren aan land". |
+| **3. definitie** | **Kernprobleem.** Eén geharmoniseerde, functiegerichte definitie opstellen die beide uitvoeringsvormen dekt, bijvoorbeeld: *"Voorziening (constructie, talud of trap) waarmee (te water geraakte) dieren aan land kunnen komen."* De locatie (langs of in een oever) is hier niet nodig om het object te onderscheiden, en dat het om water gaat volgt al uit "te water geraakte dieren aan land". |
 | **payload** | Belang (o.a. Hoog voor de meeste bouwdelen) hangt op de element→bouwdeel-relatie, welk type die ook krijgt (`hasPart` of `isGeimplementeerdDoor`); materialen en gebreken blijven aan de tien bouwdelen hangen. |
 
 **Conclusie:** hier is géén schone match zonder werk: de definities moeten eerst geharmoniseerd worden (steil/verticaal vs. schuin vlak) voordat `exactMatch` houdbaar is. Dat is inhoudelijk werk voor de groep Groen, en precies wat de methode bloot moet leggen. Tegelijk is dit, mits Groen "functioneel" bevestigt, de eerste echte `isGeimplementeerdDoor`-casus: één functionele rol, vervuld door wisselende technische entiteiten (oever, trap, grondlichaam). Dit voorbeeld toont ook de valkuil "mistaking the shape for the object": een talud is een vorm, geen object, en mag niet als bouwdeel-objecttype worden opgevoerd.
